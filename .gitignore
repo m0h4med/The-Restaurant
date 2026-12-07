@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Real business data (exports, statements, staff/supplier data). Templates may be committed.
+data/old-pos/*
+!data/old-pos/.gitkeep
+data/private/
+data/statements/
+*.pdf.signed
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs and script outputs
+logs/
+out/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+~$*
+.idea/
+.vscode/
