@@ -16,3 +16,6 @@ Added as each phase starts, named `NN-<phase-name>.md` (see the deliverable colu
 
 ## Other folders
 `data/` templates and import files · `recipes/` recipe cards · `forms/` bilingual forms · `scripts/` Python scripts (see its README) · `tests/` test cases and UAT.
+
+## Research
+- [research/github-scouting-2026-12.md](research/github-scouting-2026-12.md): Odoo 19 restaurant modules (native + OCA) and Claude skills found on GitHub, vetted, awaiting approval
