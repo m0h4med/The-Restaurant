@@ -86,3 +86,22 @@ OCA `pos` has only 6 modules migrated to 19.0 so far (e.g. `pos_session_sequence
 1. Vendor S2 and S3 into this repo under `.claude/skills/`, with their LICENSE files and a pinned commit, so every session on this project loads them.
 2. S1: decide whether to buy the Open Accountants commercial licence (or confirm the company qualifies as a small business). Until then, not installed.
 3. Record the OCA shortlist as a candidate list for the Phase 4 module table; final choice at G2 once edition and hosting are known.
+
+## 7. If we stay on Odoo Online: rebuild the OCA ideas instead of installing them
+Asked 2026-12-07: can we copy the OCA logic so it works on Odoo Online?
+
+**Yes, as a clean rebuild of the idea, not a copy of the code.** Odoo Online cannot load any module code, but it does allow Studio fields, automation rules and Python server actions (sandboxed, no imports), and external scripts over the JSON-2 API (Custom plan only). The `odoo-payroll` project already works this way (WPS file built in a server action). We read the OCA code to learn the rules, then write our own small server actions. Licence: OCA is AGPL/LGPL; learning from it and writing our own code is fine, and even copied code used only internally triggers no obligation to publish, but a clean rewrite keeps us free of that question.
+
+| OCA module | On Odoo Online | How | Effort |
+|---|---|---|---|
+| `scrap_reason_code` | **Not needed** | Native in 19: `stock.scrap.reason.tag` on scrap orders (checked in 19.0 source) | none |
+| `purchase_request` | **Not needed** | Native PO two-step approval (`po_double_validation`, checked in 19.0 source) + Enterprise Approvals app for purchase requests [VERIFY on our plan] | config |
+| `mis_builder`, budgets, EBITDA | **Not needed** | Enterprise custom financial reports, Budgets and Spreadsheet dashboards [VERIFY] | config |
+| `account_asset_management`, `account_reconcile_oca` | **Not needed** | Enterprise Assets and Bank reconciliation | config |
+| `auto_backup` | **Not needed** | Odoo Online runs backups itself | none |
+| `auditlog` | Partly native | Field tracking on key models (Studio "track changes") + native accounting audit trail [VERIFY]. A full every-field log is not possible | Studio |
+| `stock_inventory_discrepancy` (recount above threshold) | **Rebuild** | Studio threshold field (% and SAR) per product category + automation rule that blocks "Apply" on a count line when the stored `inventory_diff_quantity` breaks the threshold and no recount flag is set | small server action |
+| `stock_inventory_justification` (variance reason) | **Rebuild** | Studio selection field on count lines (recording error, recipe error, over-portioning, spoilage, suspected theft) + rule: required before Apply when diff ≠ 0 | Studio + small rule |
+| `stock_location_lockdown` (freeze during count) | **Rebuild, with care** | Studio "count in progress" flag on locations + rule blocking transfers in/out of a flagged location. Must exempt nothing and only run after closing, because it would also block POS sales from that location | server action + SOP |
+
+Every rebuild follows rule 4: built and tested on staging, stored in `scripts/server_actions/` with a README and rollback note, approved before go-live.
