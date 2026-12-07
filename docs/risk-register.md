@@ -18,3 +18,5 @@ Seeded from brief Part E on 2026-12-07. Likelihood and impact (H/M/L) are first 
 | R-12 | Cash theft or unrecorded sales | M | H | POS controls, daily reconciliation, surprise counts | Finance Mgr | 1, 14, 18 | open |
 | R-13 | Supplier short weight or price inflation | M | M | Weigh at receiving; price lists and alerts | Storekeeper / Finance Mgr | 10 | open |
 | R-14 | Licences expire or are not transferred | M | H | Compliance register with reminders | Rest. Mgr | 1, 17 | open |
+| R-15 | Card settlements sit in the NeoLeap merchant account (not the company current account); funds or fees go unreconciled, or the account is not in the company's name | M | H | Treat NeoLeap as its own bank journal in Odoo; daily match POS card total ↔ NeoLeap statement ↔ transfer to company account; confirm account ownership in Phase 1 | Finance Mgr | 1, 14 | open |
+| R-16 | One Odoo user for the restaurant: back-office actions cannot be traced to a person and ordering/receiving are not separated | H | M | POS employee PINs for all floor actions; exception reports reviewed by Finance; receiving sheets signed on paper; revisit user count in Phase 18 | Finance Mgr | 18 | open |

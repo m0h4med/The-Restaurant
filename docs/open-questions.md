@@ -4,7 +4,10 @@ Each question has a recommended answer and a one-line reason (CLAUDE.md rule 7).
 
 | # | Specialist | Question | Recommended answer | Reason | Status | Answer |
 |---|---|---|---|---|---|---|
-| _(none yet; the full Phase 2 question list and the Phase 1 facts will be added here)_ | | | | | | |
+| 1 | Cash Controller | The card terminal is a **NeoLeap** device (Al Rajhi app) and settles to the NeoLeap merchant account, not straight to the company current account. Whose name is the NeoLeap merchant account in (company, owner, or the seller)? | It must be in the company's name with our CR and VAT number; if not, switch it in the first 72 hours. | Card money landing in anyone else's account is risk R-02. | open | |
+| 2 | Cash Controller | How and when does money move from NeoLeap to the company current account (automatic daily sweep, manual transfer)? Can we download a NeoLeap settlement statement (CSV/Excel) with fees per transaction? | Ask for daily automatic transfer and a downloadable statement. | Needed for the daily POS ↔ NeoLeap ↔ bank match. | open | |
+| 3 | Odoo Functional | With one Odoo user for the restaurant, who uses it (restaurant manager or storekeeper)? | Restaurant manager; storekeeper works through POS PIN and paper receiving sheets entered by the manager. | One login cannot separate ordering from receiving, so Finance review covers that gap. | open | |
+| _(the full Phase 2 question list will be added here)_ | | | | | | |
 
 ## Assumptions in force
 Label: `[ASSUMPTION]`. Each must be confirmed or replaced.
