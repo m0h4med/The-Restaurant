@@ -102,6 +102,6 @@ Asked 2026-12-07: can we copy the OCA logic so it works on Odoo Online?
 | `auditlog` | Partly native | Field tracking on key models (Studio "track changes") + native accounting audit trail [VERIFY]. A full every-field log is not possible | Studio |
 | `stock_inventory_discrepancy` (recount above threshold) | **Rebuild** | Studio threshold field (% and SAR) per product category + automation rule that blocks "Apply" on a count line when the stored `inventory_diff_quantity` breaks the threshold and no recount flag is set | small server action |
 | `stock_inventory_justification` (variance reason) | **Rebuild** | Studio selection field on count lines (recording error, recipe error, over-portioning, spoilage, suspected theft) + rule: required before Apply when diff ≠ 0 | Studio + small rule |
-| `stock_location_lockdown` (freeze during count) | **Rebuild, with care** | Studio "count in progress" flag on locations + rule blocking transfers in/out of a flagged location. Must exempt nothing and only run after closing, because it would also block POS sales from that location | server action + SOP |
+| `stock_location_lockdown` (freeze during count) | **Rebuild, with care** | Studio "count in progress" flag on locations + rule blocking transfers in/out of a flagged location. Switch on only after closing, because it also blocks POS sales from that location | server action + SOP |
 
 Every rebuild follows rule 4: built and tested on staging, stored in `scripts/server_actions/` with a README and rollback note, approved before go-live.
