@@ -6,3 +6,4 @@ Every decision, who made it, and the source. Approved decisions are never redone
 |---|---|---|---|---|---|---|
 | D-001 | 2026-12-07 | Project home is the GitHub repo `m0h4med/The-Restaurant`; work goes on branches and is merged by PR. | Finance Manager (shared the repo) | 0 | Project chat | — |
 | D-002 | 2026-12-07 | GitHub scouting done; nothing third-party installed yet. Shortlist in `docs/research/github-scouting-2026-12.md` awaits approval. | Claude (pending Finance Manager) | 0 | Rule 3 | — |
+| D-003 | 2026-12-07 | Install the two MIT skills (Odoo JSON-2 integration, IFRS) into `.claude/skills/`, pinned; Open Accountants not adopted (licence). | Finance Manager | 0 | Decision card; see `.claude/skills/VENDORED.md` | — |
