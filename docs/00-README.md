@@ -16,3 +16,7 @@ Added as each phase starts, named `NN-<phase-name>.md` (see the deliverable colu
 
 ## Other folders
 `data/` templates and import files · `recipes/` recipe cards · `forms/` bilingual forms · `scripts/` Python scripts (see its README) · `tests/` test cases and UAT.
+
+## Research
+- [research/github-scouting-2026-12.md](research/github-scouting-2026-12.md): Odoo 19 restaurant modules (native + OCA) and Claude skills found on GitHub, vetted, awaiting approval
+- [research/odoo19-restaurant-best-practice.md](research/odoo19-restaurant-best-practice.md): deep research, best-practice reference design (Odoo 19 setup, cost control, IFRS/SOCPA, cash and fraud controls, Saudi VAT/ZATCA) mapped to phases 4–19, with gaps and 30 decisions; source notes in `research/notes-odoo19-best-practice/`

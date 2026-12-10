@@ -47,9 +47,15 @@ recipes/  one card per item (Markdown) + recipes master workbook
 forms/    printable bilingual forms (PDF + Excel)
 scripts/  Python scripts with a README
 tests/    test cases, UAT scripts, results
+references/ifrs-socpa/  git submodule: m0h4med/Ifrs-Socpa (bilingual IFRS & SOCPA library, master index, search scripts)
 .env      connection details (git-ignored; copy from .env.example)
 ```
 - Design documents: Markdown. Anything people fill in: Excel with drop-downs and data validation. Forms: print-ready, bilingual, one page where possible.
+
+## Reference library
+- `references/ifrs-socpa/` is the shared IFRS & SOCPA library (private repo, submodule). After cloning run `git submodule update --init`. Search it with `python references/ifrs-socpa/scripts/search_library.py --query "IFRS 15"`.
+- For rule 1, cite from this library first (document code, effective date, status in `index/master_index.csv`); fall back to ifrs.org / socpa.org.sa when a text is missing, and note it.
+- Never edit the library from this project; changes go to the Ifrs-Socpa repo itself.
 
 ## Git hygiene
 - Never commit `.env`, real sales/supplier/employee exports, IBANs, ID numbers or card data. `.gitignore` blocks the usual paths; check `git status` before every commit.
